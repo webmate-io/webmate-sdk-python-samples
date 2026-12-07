@@ -49,7 +49,8 @@ Only if custom tenant mapping is required:
 
 ## Run flags
 
-These flags enable test groups:
+These flags enable test groups. A test with multiple markers requires all
+corresponding flags.
 - `WEBMATE_RUN_LIVE_SAMPLES=1` for live API tests
 - `WEBMATE_RUN_SELENIUM_SAMPLES=1` for selenium sample tests
 - `WEBMATE_RUN_APPIUM_SAMPLES=1` for appium sample tests
@@ -65,7 +66,7 @@ Run live tests (default sample set):
 WEBMATE_RUN_LIVE_SAMPLES=1 .venv/bin/pytest
 ```
 
-Run only selenium samples:
+Run the standard Selenium samples:
 
 ```bash
 WEBMATE_RUN_LIVE_SAMPLES=1 WEBMATE_RUN_SELENIUM_SAMPLES=1 .venv/bin/pytest -m selenium_sample
@@ -77,10 +78,10 @@ Run only appium samples:
 WEBMATE_RUN_LIVE_SAMPLES=1 WEBMATE_RUN_APPIUM_SAMPLES=1 .venv/bin/pytest -m appium_sample
 ```
 
-Run only experimental specs:
+Run all experimental specs, including those that use Selenium:
 
 ```bash
-WEBMATE_RUN_LIVE_SAMPLES=1 WEBMATE_RUN_EXPERIMENTAL_SPECS=1 .venv/bin/pytest -m experimental_spec
+WEBMATE_RUN_LIVE_SAMPLES=1 WEBMATE_RUN_SELENIUM_SAMPLES=1 WEBMATE_RUN_EXPERIMENTAL_SPECS=1 .venv/bin/pytest -m experimental_spec
 ```
 
 Run everything:
